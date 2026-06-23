@@ -1,0 +1,19 @@
+name: market-watch
+
+on:
+  workflow_dispatch:        # 手动触发，方便立刻测一次
+  schedule:
+    - cron: '*/5 * * * *'   # 每 5 分钟一次（GitHub 实际会排队延迟，正好用来观察真实间隔）
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 运行监控探针
+        run: |
+          echo "[Actions] runner UTC 实际启动时刻: $(date -u '+%F %T')"
+          python watch.py
